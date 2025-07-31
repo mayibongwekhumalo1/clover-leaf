@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+ .banner{
+  background-image: url('/banner-bg.png');
+  background-size: cover;
+  background-position: center;
+
+  
+ }
