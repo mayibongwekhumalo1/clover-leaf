@@ -168,7 +168,7 @@ export default function Home() {
             <motion.div
               variants={itemVariants}
               className="bg-white p-6 flex flex-col justify-end items-start text-white shadow-md bg-cover bg-center bg-no-repeat h-[300px] md:h-[400px]"
-              style={{ backgroundImage: "url('/services3.png')" }}
+              style={{ backgroundImage: "url('/images/home/services3.png')" }}
             >
               <h3 className="font-semibold text-3xl mb-4 px-4 py-2 bg-[#00000080]">
                 Car Sale
