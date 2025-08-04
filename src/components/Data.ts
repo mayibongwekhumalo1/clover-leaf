@@ -9,6 +9,8 @@
 
   ]
 
+// showroom data
+
 
   export const carDetails = [
     {
@@ -32,4 +34,184 @@
       image: "/images/showroom/datsun.png",
       
     }
+  ]
+
+
+  export const MostSearchedVehicles =[
+    {
+      id:1,
+      name: "Nissan X-trail Quashai",
+      URL: "/images/showroom/navara.png",
+      similar:"3",
+      prize: "14,500",
+      city: "Chinoyi St Harare",
+      fuel: "petrol",
+      milage: "207 km",
+      transition: "Manual",
+      make:"nissan",
+      model:"cx5"
+
+    },
+
+     {
+      id:2,
+      name: "Nissan X-trail Quashai",
+      URL: "/images/showroom/navara.png",
+      similar:"3",
+      prize: "14,500",
+      city: "Chinoyi St Harare",
+      fuel: "petrol",
+      milage: "207 km",
+      transition: "Manual",
+      make:"nissan",
+      model:"cx5"
+      
+
+    },
+
+     {
+      id:1,
+      name: "Nissan X-trail Quashai",
+      URL: "/images/showroom/navara.png",
+      similar:"3",
+      prize: "14,500",
+      city: "Chinoyi St Harare",
+      fuel: "petrol",
+      milage: "207 km",
+      transition: "Manual",
+      make:"nissan",
+      model:"cx5"
+
+    },
+
+
+     {
+      id:3,
+      name: "Nissan X-trail Quashai",
+      URL: "/images/showroom/navara.png",
+      similar:"3",
+      prize: "14,500",
+      city: "Chinoyi St Harare",
+      fuel: "petrol",
+      milage: "207 km",
+      transition: "Manual",
+      make:"nissan",
+      model:"cx5"
+
+    },
+
+
+     {
+      id:4,
+      name: "Nissan X-trail Quashai",
+      URL: "/images/showroom/navara.png",
+      similar:"3",
+      prize: "14,500",
+      city: "Chinoyi St Harare",
+      fuel: "petrol",
+      milage: "207 km",
+      transition: "Manual",
+      make:"nissan",
+      model:"cx5"
+
+    },
+
+
+     {
+      id:5,
+      name: "Nissan X-trail Quashai",
+      URL: "/images/showroom/navara.png",
+      similar:"3",
+      prize: "14,500",
+      city: "Chinoyi St Harare",
+      fuel: "petrol",
+      milage: "207 km",
+      transition: "Manual",
+      make:"nissan",
+      model:"cx5"
+
+    },
+
+
+     {
+      id:6,
+      name: "Nissan X-trail Quashai",
+      URL: "/images/showroom/navara.png",
+      similar:"3",
+      prize: "14,500",
+      city: "Chinoyi St Harare",
+      fuel: "petrol",
+      milage: "207 km",
+      transition: "Manual",
+      make:"nissan",
+      model:"cx5"
+
+    },
+
+
+     {
+      id:7,
+      name: "Nissan X-trail Quashai",
+      URL: "/images/showroom/navara.png",
+      similar:"3",
+      prize: "14,500",
+      city: "Chinoyi St Harare",
+      fuel: "petrol",
+      milage: "207 km",
+      transition: "Manual",
+      make:"nissan",
+      model:"cx5"
+
+    },
+
+
+     {
+      id:8,
+      name: "Nissan X-trail Quashai",
+      URL: "/images/showroom/navara.png",
+      similar:"3",
+      prize: "14,500",
+      city: "Chinoyi St Harare",
+      fuel: "petrol",
+      milage: "207 km",
+      transition: "Manual",
+      make:"nissan",
+      model:"cx5"
+
+    },
+
+
+     {
+      id:9,
+      name: "Nissan X-trail Quashai",
+      URL: "/images/showroom/navara.png",
+      similar:"3",
+      prize: "14,500",
+      city: "Chinoyi St Harare",
+      fuel: "petrol",
+      milage: "207 km",
+      transition: "Manual",
+      make:"nissan",
+      model:"cx5"
+
+    },
+
+     {
+      id:1,
+      name: "Nissan X-trail Quashai",
+      URL: "/images/showroom/navara.png",
+      similar:"3",
+      prize: "14,500",
+      city: "Chinoyi St Harare",
+      fuel: "petrol",
+      milage: "207 km",
+      transition: "Manual",
+      make:"nissan",
+      model:"cx5"
+
+    },
+
+     
+
+
   ]

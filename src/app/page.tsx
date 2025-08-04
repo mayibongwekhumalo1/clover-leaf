@@ -205,7 +205,7 @@ export default function Home() {
 
           <Link href='/test' 
           
-          className="mt-10 md:ml-30 px-6 py-2 md:w-[200px] bg-white text-black font-bold  cursor-pointer hover:bg-blue-700 hover:text-white transition duration-300"
+          className=" w-full mt-10 md:ml-30 px-6 py-2 md:w-[200px] bg-white text-black font-bold  cursor-pointer hover:bg-blue-700 hover:text-white transition duration-300"
           
           >Book A Test Drive
           
