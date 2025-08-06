@@ -215,3 +215,72 @@
 
 
   ]
+
+
+  // consfiguration page data
+
+
+  export const Customize =[
+
+      {
+
+        id:"1",
+        make: "NISSAN",
+        viewURL:"/showroom/all",
+        
+      },
+
+      {
+
+        id:"1",
+        make: "NISSAN",
+        viewURL:"/showroom/all",
+        
+      },
+
+      {
+
+        id:"1",
+        make: "NISSAN",
+        viewURL:"/showroom/all",
+        
+      },
+
+
+      {
+
+        id:"1",
+        make: "NISSAN",
+        viewURL:"/showroom/all",
+        
+      },
+
+
+      {
+
+        id:"1",
+        make: "NISSAN",
+        viewURL:"/showroom/all",
+        
+      },
+
+
+      {
+
+        id:"1",
+        make: "NISSAN",
+        viewURL:"/showroom/all",
+        
+      },
+
+
+      {
+
+        id:"1",
+        make: "NISSAN",
+        viewURL:"/showroom/all",
+        
+      },
+
+  ]
+

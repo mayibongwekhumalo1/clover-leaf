@@ -234,7 +234,7 @@ export default function Showroom() {
               </div>
             </div>
 
-            {/* Submit button (search) - Not needed since we're filtering in real-time */}
+            {/* Submit button (search)  */}
             <button 
               type="button" 
               className="bg-red-600 text-white px-6 py-3 flex items-center justify-center h-full hover:bg-red-700 transition-colors"
@@ -244,7 +244,7 @@ export default function Showroom() {
             </button>
           </div>
 
-          {/* Mobile filters - simplified version */}
+          {/* Mobile filters */}
           <div className="md:hidden flex flex-col space-y-4 mt-4">
             <select
               name="Make"
@@ -363,7 +363,7 @@ export default function Showroom() {
                     {/* CTA button */}
                     <div className="flex justify-between items-center my-4 pb-2">
                       <Link 
-                        href="/" 
+                        href={`/showroom/${car.id}`} 
                         className="text-black font-semibold hover:text-blue-600 transition-colors"
                       >
                         View Details
