@@ -28,17 +28,17 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 interface ArrowProps {
-  className?: string; 
-  style?: React.CSSProperties; 
-  onClick?: React.MouseEventHandler<HTMLDivElement>; 
+  className?: string;
+  style?: React.CSSProperties;
+  onClick?: React.MouseEventHandler<HTMLDivElement>;
 }
 
 // Custom Arrow Components
-function NextArrow(props: ArrowProps): JSX.Element {
+function NextArrow(props: ArrowProps) {
   const { className, style, onClick } = props;
   return (
     <div
-      className={`${className || ""} before:content-none`} 
+      className={`${className || ""} before:content-none`}
       style={{
         ...style,
         display: "block",
@@ -52,11 +52,11 @@ function NextArrow(props: ArrowProps): JSX.Element {
   );
 }
 
-function PrevArrow(props: ArrowProps): JSX.Element {
+function PrevArrow(props: ArrowProps) {
   const { className, style, onClick } = props;
   return (
     <div
-      className={`${className || ""} before:content-none text-2xl`} 
+      className={`${className || ""} before:content-none text-2xl`}
       style={{
         ...style,
         display: "block",
@@ -75,21 +75,27 @@ export default function Showroom() {
   const [makeFilter, setMakeFilter] = useState<string>("all");
   const [modelFilter, setModelFilter] = useState<string>("all");
   const [priceRange, setPriceRange] = useState<[number, number]>([600, 16000]);
-  const [filteredVehicles, setFilteredVehicles] = useState(MostSearchedVehicles);
-  
-  
-  const uniqueMakes = Array.from(new Set(MostSearchedVehicles.map(car => car.make)));
-  const uniqueModels = Array.from(new Set(MostSearchedVehicles.map(car => car.model)));
+  const [filteredVehicles, setFilteredVehicles] =
+    useState(MostSearchedVehicles);
+
+  const uniqueMakes = Array.from(
+    new Set(MostSearchedVehicles.map((car) => car.make))
+  );
+  const uniqueModels = Array.from(
+    new Set(MostSearchedVehicles.map((car) => car.model))
+  );
 
   //  filters whenever they change
 
   useEffect(() => {
-    const filtered = MostSearchedVehicles.filter(vehicle => {
+    const filtered = MostSearchedVehicles.filter((vehicle) => {
       const matchesMake = makeFilter === "all" || vehicle.make === makeFilter;
-      const matchesModel = modelFilter === "all" || vehicle.model === modelFilter;
-      const vehiclePrice = parseFloat(vehicle.prize.replace(/,/g, ''));
-      const matchesPrice = vehiclePrice >= priceRange[0] && vehiclePrice <= priceRange[1];
-      
+      const matchesModel =
+        modelFilter === "all" || vehicle.model === modelFilter;
+      const vehiclePrice = parseFloat(vehicle.prize.replace(/,/g, ""));
+      const matchesPrice =
+        vehiclePrice >= priceRange[0] && vehiclePrice <= priceRange[1];
+
       return matchesMake && matchesModel && matchesPrice;
     });
     setFilteredVehicles(filtered);
@@ -110,7 +116,10 @@ export default function Showroom() {
   };
 
   // Handle price range change
-  const handlePriceChange = (e: React.ChangeEvent<HTMLInputElement>, index: number) => {
+  const handlePriceChange = (
+    e: React.ChangeEvent<HTMLInputElement>,
+    index: number
+  ) => {
     const newValue = parseInt(e.target.value);
     const newRange = [...priceRange] as [number, number];
     newRange[index] = newValue;
@@ -129,10 +138,10 @@ export default function Showroom() {
             {carDetails.map((car, index) => (
               <div
                 key={index}
-                className="relative top-20 md:top-70 lg:top-25 h-[60vh] sm:h-70vh] md:h-[80vh] lg:h-[110vh]"
+                className="relative top-20 md:top-70 lg:top-25  h-[65vh] sm:h-70vh] md:h-[80vh] lg:h-[135vh]"
               >
                 {/* Background Text */}
-                <div className="absolute top-10 lg:-top-15 left-0 w-full text-center z-0">
+                <div className="absolute top-10 lg:-top-15 left-0 w-full text-center ">
                   <h1 className="text-5xl sm:text-6xl md:text-8xl font-semibold text-[#bdc1ca]">
                     {car.brand.toUpperCase()} <br />
                     <span className="font-bold text-6xl sm:text-8xl md:text-[10rem] text-[#00000085]">
@@ -154,25 +163,25 @@ export default function Showroom() {
                     />
                   </div>
                 </div>
+
+                {/* Buttons */}
+                <div className="  mt-30 h-auto md:mt-30 lg:mt-35 flex flex-col sm:flex-row justify-center items-center gap-4 z-20">
+                  <Link
+                    href="/"
+                    className="px-6 py-3 w-full sm:w-[200px] bg-white text-black border-2 font-bold cursor-pointer hover:bg-blue-700 hover:text-white transition duration-300 text-center"
+                  >
+                    View Details
+                  </Link>
+                  <Link
+                    href={`/showroom/${car.id}`}
+                    className="px-6 py-3 w-full sm:w-[200px] bg-white text-black border-2 font-bold cursor-pointer hover:bg-blue-700 hover:text-white transition duration-300 text-center"
+                  >
+                    View Details
+                  </Link>
+                </div>
               </div>
             ))}
           </Slider>
-
-          {/* Buttons */}
-          <div className="mt-10 md:mt-10 flex flex-col sm:flex-row justify-center items-center gap-4 z-20">
-            <Link
-              href="/"
-              className="px-6 py-3 w-full sm:w-[200px] bg-white text-black border-2 font-bold cursor-pointer hover:bg-blue-700 hover:text-white transition duration-300 text-center"
-            >
-              View Details
-            </Link>
-            <Link
-              href="/"
-              className="px-6 py-3 w-full sm:w-[200px] bg-[#112c8f] text-white font-bold cursor-pointer hover:bg-blue-700 hover:text-white transition duration-300 text-center"
-            >
-              Book Now
-            </Link>
-          </div>
         </div>
       </section>
 
@@ -191,7 +200,9 @@ export default function Showroom() {
               >
                 <option value="all">All Makes</option>
                 {uniqueMakes.map((make, index) => (
-                  <option key={index} value={make}>{make}</option>
+                  <option key={index} value={make}>
+                    {make}
+                  </option>
                 ))}
               </select>
 
@@ -203,7 +214,9 @@ export default function Showroom() {
               >
                 <option value="all">All Models</option>
                 {uniqueModels.map((model, index) => (
-                  <option key={index} value={model}>{model}</option>
+                  <option key={index} value={model}>
+                    {model}
+                  </option>
                 ))}
               </select>
             </div>
@@ -211,8 +224,12 @@ export default function Showroom() {
             {/* Price range slider */}
             <div className="w-full md:w-1/2 flex flex-col space-y-4">
               <div className="flex justify-between items-center">
-                <span className="text-gray-700">Price Range: ${priceRange[0]} - ${priceRange[1]}</span>
-                <span className="text-gray-500 text-sm">{filteredVehicles.length} cars found</span>
+                <span className="text-gray-700">
+                  Price Range: ${priceRange[0]} - ${priceRange[1]}
+                </span>
+                <span className="text-gray-500 text-sm">
+                  {filteredVehicles.length} cars found
+                </span>
               </div>
               <div className="flex items-center space-x-4">
                 <input
@@ -235,11 +252,11 @@ export default function Showroom() {
             </div>
 
             {/* Submit button (search)  */}
-            <button 
-              type="button" 
+            <button
+              type="button"
               className="bg-red-600 text-white px-6 py-3 flex items-center justify-center h-full hover:bg-red-700 transition-colors"
             >
-              <FaSearch className="mr-2" /> 
+              <FaSearch className="mr-2" />
               {filteredVehicles.length} cars
             </button>
           </div>
@@ -254,7 +271,9 @@ export default function Showroom() {
             >
               <option value="all">All Makes</option>
               {uniqueMakes.map((make, index) => (
-                <option key={index} value={make}>{make}</option>
+                <option key={index} value={make}>
+                  {make}
+                </option>
               ))}
             </select>
 
@@ -266,12 +285,16 @@ export default function Showroom() {
             >
               <option value="all">All Models</option>
               {uniqueModels.map((model, index) => (
-                <option key={index} value={model}>{model}</option>
+                <option key={index} value={model}>
+                  {model}
+                </option>
               ))}
             </select>
 
             <div className="flex flex-col space-y-2">
-              <span className="text-gray-700">Price: ${priceRange[0]} - ${priceRange[1]}</span>
+              <span className="text-gray-700">
+                Price: ${priceRange[0]} - ${priceRange[1]}
+              </span>
               <input
                 type="range"
                 min="600"
@@ -297,10 +320,12 @@ export default function Showroom() {
           <h2 className="text-3xl md:text-4xl font-bold text-start mb-8">
             Most Searched Vehicles
           </h2>
-          
+
           {filteredVehicles.length === 0 ? (
             <div className="text-center py-10">
-              <p className="text-xl text-gray-500">No vehicles match your filters. Try adjusting your criteria.</p>
+              <p className="text-xl text-gray-500">
+                No vehicles match your filters. Try adjusting your criteria.
+              </p>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
@@ -309,7 +334,6 @@ export default function Showroom() {
                   key={index}
                   className="bg-white rounded-lg shadow-md hover:shadow-xl transition-all duration-300 group overflow-hidden"
                 >
-                  
                   <div className="relative overflow-hidden">
                     <Image
                       src={car.URL}
@@ -330,7 +354,7 @@ export default function Showroom() {
                     </h3>
                     <p className="text-red-500 font-bold">$ {car.prize}</p>
                     <p className="flex space-x-1.5 items-center text-gray-600">
-                      <IoLocationOutline className="text-red-500 font-bold mr-2" /> 
+                      <IoLocationOutline className="text-red-500 font-bold mr-2" />
                       {car.city}
                     </p>
 
@@ -338,7 +362,9 @@ export default function Showroom() {
                       <div className="flex items-center">
                         <BsFuelPump className="align-top text-2xl mr-2.5 text-red-400" />
                         <div className="flex flex-col">
-                          <span className="text-[#bdc1ca] text-xs">Fuel type</span>
+                          <span className="text-[#bdc1ca] text-xs">
+                            Fuel type
+                          </span>
                           <span className="text-black text-sm">{car.fuel}</span>
                         </div>
                       </div>
@@ -346,24 +372,32 @@ export default function Showroom() {
                       <div className="flex items-center border-x-2 px-4 border-[#bdc1ca]">
                         <IoMdSpeedometer className="align-top text-2xl mr-2.5 text-red-400" />
                         <div className="flex flex-col">
-                          <span className="text-[#bdc1ca] text-xs">Mileage</span>
-                          <span className="text-black text-sm">{car.milage}</span>
+                          <span className="text-[#bdc1ca] text-xs">
+                            Mileage
+                          </span>
+                          <span className="text-black text-sm">
+                            {car.milage}
+                          </span>
                         </div>
                       </div>
 
                       <div className="flex items-center">
                         <GiGearStickPattern className="align-top text-2xl mr-2.5 text-red-400" />
                         <div className="flex flex-col">
-                          <span className="text-[#bdc1ca] text-xs">Transmission</span>
-                          <span className="text-black text-sm">{car.transition}</span>
+                          <span className="text-[#bdc1ca] text-xs">
+                            Transmission
+                          </span>
+                          <span className="text-black text-sm">
+                            {car.transition}
+                          </span>
                         </div>
                       </div>
                     </div>
 
                     {/* CTA button */}
                     <div className="flex justify-between items-center my-4 pb-2">
-                      <Link 
-                        href={`/showroom/${car.id}`} 
+                      <Link
+                        href={`/showroom/${car.id}`}
                         className="text-black font-semibold hover:text-blue-600 transition-colors"
                       >
                         View Details
